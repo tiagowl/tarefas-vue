@@ -46,54 +46,69 @@
   --status-done-border: #bbf7d0;
   --overlay: rgb(15 23 42 / 0.4);
   --strike: #cbd5e1;
+  --bg-header: rgb(248 250 252 / 0.9);
+  --border-header: rgb(226 232 240 / 0.9);
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.04);
+  --shadow-card-hover: 0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-overlay: 0 20px 40px -8px rgb(15 23 42 / 0.18);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg-canvas: #0b1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1e293b;
-  --text-strong: #f8fafc;
-  --text-default: #e2e8f0;
-  --text-muted: #94a3b8;
-  --border-default: #334155;
-  --border-strong: #64748b;
-  --brand: #818cf8;
-  --brand-hover: #a5b4fc;
-  --brand-soft: #312e81;
-  --brand-contrast: #0f172a;
-  --focus-ring: #a5b4fc;
-  --focus-ring-soft: #3730a3;
-  --status-todo: #93c5fd;
-  --status-todo-bg: #172554;
-  --status-todo-border: #1e3a8a;
-  --status-doing: #fcd34d;
-  --status-doing-bg: #451a03;
-  --status-doing-border: #78350f;
-  --status-done: #86efac;
-  --status-done-bg: #052e16;
-  --status-done-border: #14532d;
-  --danger: #f87171;
-  --danger-hover: #fca5a5;
-  --danger-soft: #450a0a;
-  --danger-text: #fecaca;
-  --danger-border: #7f1d1d;
-  --danger-surface: rgb(127 29 29 / 0.35);
-  --danger-ring: #7f1d1d;
-  --success: #4ade80;
-  --success-text: #bbf7d0;
-  --success-border: #14532d;
-  --success-surface: rgb(20 83 45 / 0.45);
-  --success-icon: #4ade80;
-  --skeleton: #334155;
-  --skeleton-soft: #1e293b;
-  --progress-track: #1e293b;
-  --progress-todo: #60a5fa;
-  --progress-doing: #fbbf24;
-  --progress-done: #4ade80;
-  --overlay: rgb(2 6 23 / 0.72);
-  --strike: #64748b;
+  --bg-canvas: #121318;
+  --bg-surface: #1b1d24;
+  --bg-subtle: #242730;
+  --bg-header: rgb(23 25 31 / 0.86);
+  --border-header: rgb(255 255 255 / 0.04);
+  --text-strong: #f3f4f6;
+  --text-default: #c5c8d0;
+  --text-muted: #9aa0aa;
+  --border-default: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --brand: #4f46e5;
+  --brand-hover: #6366f1;
+  --brand-soft: rgb(99 102 241 / 0.16);
+  --brand-contrast: #ffffff;
+  --focus-ring: #a5a8f5;
+  --focus-ring-soft: rgb(129 132 248 / 0.32);
+  --status-todo: #b7cff6;
+  --status-todo-bg: rgb(96 140 220 / 0.14);
+  --status-todo-border: rgb(147 180 230 / 0.28);
+  --status-doing: #e6c98a;
+  --status-doing-bg: rgb(214 168 74 / 0.14);
+  --status-doing-border: rgb(214 168 74 / 0.3);
+  --status-done: #a9d4b8;
+  --status-done-bg: rgb(110 176 130 / 0.14);
+  --status-done-border: rgb(125 180 145 / 0.3);
+  --danger: #d4535a;
+  --danger-hover: #e1686e;
+  --danger-soft: rgb(212 83 90 / 0.14);
+  --danger-text: #f0b8bc;
+  --danger-border: rgb(212 83 90 / 0.36);
+  --danger-surface: rgb(212 83 90 / 0.12);
+  --danger-ring: rgb(212 83 90 / 0.4);
+  --success: #6fbf8b;
+  --success-text: #c3e4d0;
+  --success-border: rgb(111 191 139 / 0.32);
+  --success-surface: rgb(95 170 120 / 0.14);
+  --success-icon: #8dceb0;
+  --skeleton: #2c3038;
+  --skeleton-soft: #23262e;
+  --progress-track: #2a2d35;
+  --progress-todo: #6b93e6;
+  --progress-doing: #d4a24a;
+  --progress-done: #5eae78;
+  --overlay: rgb(8 9 12 / 0.72);
+  --strike: #6f7580;
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 28px rgb(0 0 0 / 0.22);
+  --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 14px 32px rgb(0 0 0 / 0.38);
+  --shadow-overlay: 0 24px 48px rgb(0 0 0 / 0.48);
   color-scheme: dark;
+}
+
+[data-theme='dark'] ::selection {
+  background: rgb(99 102 241 / 0.38);
+  color: #fff;
 }
 
 html,
@@ -132,6 +147,9 @@ body {
   }
   .btn-primary {
     @apply btn bg-brand text-brand-contrast hover:bg-brand-hover shadow-sm;
+  }
+  [data-theme='dark'] .btn-primary {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 8px 20px rgb(79 70 229 / 0.28);
   }
   .btn-secondary {
     @apply btn border border-border bg-surface text-text-strong hover:bg-subtle;

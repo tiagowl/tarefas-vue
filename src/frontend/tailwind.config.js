@@ -51,9 +51,9 @@ export default {
         }
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.04)',
-        'card-hover': '0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04)',
-        overlay: '0 20px 40px -8px rgb(15 23 42 / 0.18)'
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+        overlay: 'var(--shadow-overlay)'
       },
       borderRadius: {
         xl: '12px'
