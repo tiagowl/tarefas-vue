@@ -83,16 +83,30 @@ Antes de sugerir features, preciso entender melhor seu projeto.
 Por favor, me forneça as seguintes informações:
 
 **Obrigatórias:**
-1. Qual o tipo de sistema? (ex: e-commerce, SaaS B2B, app mobile, rede social)
-2. Quem é o público-alvo principal?
-3. Quais são os principais objetivos de negócio?
+1. Qual o tipo de sistema? (ex: e-commerce, SaaS B2B, app mobile, rede social) sistema web;
+2. Quem é o público-alvo principal? somente eu;
+3. Quais são os principais objetivos de negócio? gerenciar tarefas a fazer com eficiencia e intuitividade;
 
 **Opcionais (mas muito úteis):**
-4. Existem concorrentes que você admira ou quer superar?
-5. Quais funcionalidades já existem ou estão planejadas?
-6. Há restrições de orçamento ou prazo?
+4. Existem concorrentes que você admira ou quer superar? não
+5. Quais funcionalidades já existem ou estão planejadas? Sistema web para gerenciar tarefas;
+
+Crud de tarefas, com nome, descrição e data;
+
+Crud de subtarefas ligadas a uma tarefa;
+
+Poder marcar subtarefas como feitos;
+
+Se a tarefa não possui nenhuma subtarefas marcado como feito mostrar como a fazer;
+
+Se a tarefa possui alguma subtarefas marcada como feita, mostrar como fazendo;
+
+Se a tarefa possui todas as subtarefas marcadas como feitas mostrar como feita;
+
+Mostrar uma visão das tarefas como kanban com as etapas a fazer, fazendo e feitas
+6. Há restrições de orçamento ou prazo? hospedagem gratuita na vercel e persistencia de dados no firebase;
 7. Quais diferenciais você gostaria de ter?
-8. Como você medirá o sucesso do produto?
+8. Como você medirá o sucesso do produto? gerenciar tarefas a fazer com eficiencia e intuitividade;
 ```
 
 ### Para Análise de Sistema Existente

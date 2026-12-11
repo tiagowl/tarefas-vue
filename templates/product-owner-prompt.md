@@ -45,7 +45,31 @@ Como Product Owner, preciso que você:
 ### Para Análise de Requisitos
 ```
 Analise os seguintes requisitos e crie user stories detalhadas:
-[Inserir requisitos aqui]
+Sistema web para gerenciar tarefas;
+
+Crud de tarefas, com nome, descrição e data;
+
+Crud de subtarefas ligadas a uma tarefa;
+
+Poder marcar subtarefas como feitos;
+
+Se a tarefa não possui nenhuma subtarefas marcado como feito mostrar como a fazer;
+
+Se a tarefa possui alguma subtarefas marcada como feita, mostrar como fazendo;
+
+Se a tarefa possui todas as subtarefas marcadas como feitas mostrar como feita;
+
+filtros de tarefas por nome, status e ordenar por data de salvamento;
+
+paginação de tarefas com 8 itens cada pagina;
+
+Mostrar uma visão das tarefas como kanban com as etapas a fazer, fazendo e feitas;
+
+o frontend sera feito com vue 3, pinia e tailwind;
+
+para persistencia de dados usar firebase;
+
+O visual dos layouts deverá ser bonito, elegante e profissional, com boas práticas de ux e ui design;
 
 Foque em:
 - Identificar personas

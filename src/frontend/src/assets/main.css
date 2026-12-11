@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-strong: #0f172a;
+  --text-default: #334155;
+  --text-muted: #64748b;
+  --border-default: #e2e8f0;
+  --border-strong: #94a3b8;
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-soft: #eef2ff;
+  --brand-contrast: #ffffff;
+  --focus-ring: #6366f1;
+  --status-todo: #1e40af;
+  --status-todo-bg: #dbeafe;
+  --status-doing: #92400e;
+  --status-doing-bg: #fef3c7;
+  --status-done: #166534;
+  --status-done-bg: #dcfce7;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-default);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-base disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-brand-contrast hover:bg-brand-hover shadow-sm;
+  }
+  .btn-secondary {
+    @apply btn border border-border bg-surface text-text-strong hover:bg-subtle;
+  }
+  .btn-ghost {
+    @apply btn text-text hover:bg-subtle;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger-hover;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-text-muted transition-colors duration-fast hover:bg-subtle hover:text-text-strong disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text-strong placeholder:text-text-muted transition-colors duration-fast hover:border-border-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-red-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-text-strong;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-surface shadow-card;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
