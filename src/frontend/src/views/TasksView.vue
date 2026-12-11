@@ -27,6 +27,7 @@ import TaskDetailDrawer from '@/components/TaskDetailDrawer.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import PaginationBar from '@/components/PaginationBar.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import { taskStatus, taskProgress } from '@/domain/deriveStatus'
@@ -149,9 +150,9 @@ const statusOptions: { value: 'all' | TaskStatus; label: string; count: () => nu
 ]
 
 const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty: string }[] = [
-  { key: 'todo', title: 'A fazer', icon: Circle, tone: 'text-blue-700 bg-blue-50 border-blue-100', empty: 'Nenhuma tarefa a fazer.' },
-  { key: 'doing', title: 'Fazendo', icon: Clock3, tone: 'text-amber-700 bg-amber-50 border-amber-100', empty: 'Nenhuma tarefa em andamento.' },
-  { key: 'done', title: 'Feitas', icon: CheckCircle2, tone: 'text-green-700 bg-green-50 border-green-100', empty: 'Nenhuma tarefa concluída.' }
+  { key: 'todo', title: 'A fazer', icon: Circle, tone: 'text-status-todo bg-status-todo-bg border-[var(--status-todo-border)]', empty: 'Nenhuma tarefa a fazer.' },
+  { key: 'doing', title: 'Fazendo', icon: Clock3, tone: 'text-status-doing bg-status-doing-bg border-[var(--status-doing-border)]', empty: 'Nenhuma tarefa em andamento.' },
+  { key: 'done', title: 'Feitas', icon: CheckCircle2, tone: 'text-status-done bg-status-done-bg border-[var(--status-done-border)]', empty: 'Nenhuma tarefa concluída.' }
 ]
 </script>
 
@@ -162,7 +163,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div class="min-w-0">
             <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-brand-contrast shadow-sm">
                 <CheckCircle2 class="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -185,11 +186,12 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
             </span>
             <span
               class="hidden items-center rounded-full border px-2.5 py-1 text-xs font-medium sm:inline-flex"
-              :class="isUsingFirebase ? 'border-green-200 bg-green-50 text-green-700' : 'border-slate-200 bg-white text-slate-600'"
+              :class="isUsingFirebase ? 'border-[var(--success-border)] bg-[var(--success-surface)] text-[var(--success-text)]' : 'border-border bg-surface text-text-muted'"
               :title="isUsingFirebase ? 'Dados sincronizados no Firebase' : 'Modo local: configure o Firebase para persistência em nuvem'"
             >
               {{ isUsingFirebase ? 'Firebase conectado' : 'Modo local' }}
             </span>
+            <ThemeToggle />
             <button class="btn-secondary" type="button" @click="logout">
               <LogOut class="h-4 w-4" aria-hidden="true" />
               Sair
@@ -234,7 +236,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
                 @click="store.setStatusFilter(opt.value)"
               >
                 <span>{{ opt.label }}</span>
-                <span class="rounded-full bg-white/80 px-1.5 py-0.5 text-[11px] tabular-nums" :class="statusFilter === opt.value ? 'text-brand' : 'text-text-muted'">
+                <span class="rounded-full bg-surface/80 px-1.5 py-0.5 text-[11px] tabular-nums" :class="statusFilter === opt.value ? 'text-brand' : 'text-text-muted'">
                   {{ opt.count() }}
                 </span>
               </button>
@@ -300,13 +302,13 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
 
     <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <!-- Error state -->
-      <div v-if="error && !loading" class="card border-red-200 bg-red-50/50 p-6">
+      <div v-if="error && !loading" class="card border-[var(--danger-border)] bg-[var(--danger-surface)] p-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 class="text-base font-semibold text-red-800">Não foi possível carregar as tarefas</h2>
-            <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+            <h2 class="text-base font-semibold text-[var(--danger-text)]">Não foi possível carregar as tarefas</h2>
+            <p class="mt-1 text-sm text-[var(--danger-text)]">{{ error }}</p>
           </div>
-          <button class="btn-secondary border-red-200 bg-white text-red-700 hover:bg-red-50" @click="store.init(true)">
+          <button class="btn-secondary border-[var(--danger-border)] bg-surface text-danger hover:bg-danger-soft" @click="store.init(true)">
             <RefreshCw class="h-4 w-4" aria-hidden="true" />
             Tentar novamente
           </button>
@@ -316,8 +318,8 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
       <!-- Loading -->
       <div v-else-if="loading" class="space-y-4" aria-busy="true" aria-live="polite">
         <div class="flex items-center justify-between">
-          <div class="h-5 w-40 animate-pulse rounded bg-slate-200"></div>
-          <div class="h-5 w-24 animate-pulse rounded bg-slate-200"></div>
+          <div class="h-5 w-40 animate-pulse rounded bg-skeleton"></div>
+          <div class="h-5 w-24 animate-pulse rounded bg-skeleton"></div>
         </div>
         <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <TaskCardSkeleton v-for="n in 6" :key="n" />
@@ -380,7 +382,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
         <!-- Kanban view -->
         <section v-else aria-label="Quadro Kanban" class="overflow-x-auto pb-2">
           <div class="grid min-w-[980px] grid-cols-3 gap-4 xl:gap-6">
-            <div v-for="col in columns" :key="col.key" class="flex min-h-[420px] flex-col rounded-2xl border border-border bg-slate-50/70">
+            <div v-for="col in columns" :key="col.key" class="flex min-h-[420px] flex-col rounded-2xl border border-border bg-subtle/70">
               <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
                 <div class="flex items-center gap-2">
                   <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border" :class="col.tone">
@@ -388,7 +390,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
                   </span>
                   <h2 class="text-sm font-semibold text-text-strong">{{ col.title }}</h2>
                 </div>
-                <span class="rounded-full bg-white px-2 py-0.5 text-xs font-medium tabular-nums text-text-muted border border-border">
+                <span class="rounded-full bg-surface px-2 py-0.5 text-xs font-medium tabular-nums text-text-muted border border-border">
                   {{ tasksByStatus[col.key].length }}
                 </span>
               </div>
@@ -402,7 +404,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
                   >
                     <button class="w-full text-left" @click="openDetail(task)" :aria-label="`Abrir detalhes da tarefa ${task.nome}`">
                       <div class="flex items-start justify-between gap-2">
-                        <h3 class="line-clamp-2 text-sm font-semibold text-text-strong" :class="col.key === 'done' ? 'line-through decoration-slate-300' : ''">
+                        <h3 class="line-clamp-2 text-sm font-semibold text-text-strong" :class="col.key === 'done' ? 'line-through decoration-[var(--strike)]' : ''">
                           {{ task.nome }}
                         </h3>
                       </div>
@@ -411,11 +413,11 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
                     <div class="mt-3">
                       <ProgressBar :done="taskProgress(task).done" :total="taskProgress(task).total" :status="col.key" :show-label="true" />
                     </div>
-                    <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                    <div class="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5">
                       <span class="text-[11px] tabular-nums text-text-muted">{{ taskProgress(task).total === 0 ? 'Sem subtarefas' : `${taskProgress(task).percent}%` }}</span>
                       <div class="flex items-center gap-1">
                         <StatusBadge :status="col.key" size="sm" />
-                        <button class="btn-icon h-8 w-8 hover:bg-red-50 hover:text-danger" :aria-label="`Excluir ${task.nome}`" @click="askDelete(task)">
+                        <button class="btn-icon h-8 w-8 hover:bg-danger-soft hover:text-danger" :aria-label="`Excluir ${task.nome}`" @click="askDelete(task)">
                           <X class="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
@@ -423,7 +425,7 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
                   </article>
                 </template>
 
-                <div v-else class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-white/60 px-4 py-10 text-center">
+                <div v-else class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-surface/60 px-4 py-10 text-center">
                   <p class="text-sm text-text-muted">{{ col.empty }}</p>
                 </div>
               </div>
@@ -439,9 +441,9 @@ const columns: { key: TaskStatus; title: string; icon: any; tone: string; empty:
         <p>Tarefas Vue — gerenciamento pessoal de tarefas com subtarefas e Kanban.</p>
         <p>
           <span class="tabular-nums">{{ counts.all }}</span> tarefas
-          <span class="mx-1.5 text-slate-300">•</span>
+          <span class="mx-1.5 text-border-strong">•</span>
           {{ session?.email || 'Sem sessão' }}
-          <span class="mx-1.5 text-slate-300">•</span>
+          <span class="mx-1.5 text-border-strong">•</span>
           {{ isUsingFirebase ? 'Persistência: Firebase Firestore' : 'Persistência: local (navegador)' }}
         </p>
       </div>

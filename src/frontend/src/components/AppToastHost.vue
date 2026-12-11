@@ -11,9 +11,9 @@ function icon(type: string) {
 }
 
 function tone(type: string) {
-  if (type === 'success') return 'border-green-200 bg-white text-green-800'
-  if (type === 'error') return 'border-red-200 bg-white text-red-800'
-  return 'border-slate-200 bg-white text-slate-800'
+  if (type === 'success') return 'border-[var(--success-border)] bg-[var(--success-surface)] text-[var(--success-text)]'
+  if (type === 'error') return 'border-[var(--danger-border)] bg-[var(--danger-surface)] text-[var(--danger-text)]'
+  return 'border-border bg-surface text-text-strong'
 }
 </script>
 

@@ -25,7 +25,75 @@
   --danger: #dc2626;
   --danger-hover: #b91c1c;
   --danger-soft: #fef2f2;
+  --danger-text: #991b1b;
+  --danger-border: #fecaca;
+  --danger-surface: #fef2f2;
+  --danger-ring: #fecaca;
   --success: #16a34a;
+  --success-text: #166534;
+  --success-border: #bbf7d0;
+  --success-surface: #f0fdf4;
+  --success-icon: #15803d;
+  --focus-ring-soft: #e0e7ff;
+  --skeleton: #e2e8f0;
+  --skeleton-soft: #f1f5f9;
+  --progress-track: #f1f5f9;
+  --progress-todo: #3b82f6;
+  --progress-doing: #f59e0b;
+  --progress-done: #22c55e;
+  --status-todo-border: #bfdbfe;
+  --status-doing-border: #fde68a;
+  --status-done-border: #bbf7d0;
+  --overlay: rgb(15 23 42 / 0.4);
+  --strike: #cbd5e1;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --text-strong: #f8fafc;
+  --text-default: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-default: #334155;
+  --border-strong: #64748b;
+  --brand: #818cf8;
+  --brand-hover: #a5b4fc;
+  --brand-soft: #312e81;
+  --brand-contrast: #0f172a;
+  --focus-ring: #a5b4fc;
+  --focus-ring-soft: #3730a3;
+  --status-todo: #93c5fd;
+  --status-todo-bg: #172554;
+  --status-todo-border: #1e3a8a;
+  --status-doing: #fcd34d;
+  --status-doing-bg: #451a03;
+  --status-doing-border: #78350f;
+  --status-done: #86efac;
+  --status-done-bg: #052e16;
+  --status-done-border: #14532d;
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-soft: #450a0a;
+  --danger-text: #fecaca;
+  --danger-border: #7f1d1d;
+  --danger-surface: rgb(127 29 29 / 0.35);
+  --danger-ring: #7f1d1d;
+  --success: #4ade80;
+  --success-text: #bbf7d0;
+  --success-border: #14532d;
+  --success-surface: rgb(20 83 45 / 0.45);
+  --success-icon: #4ade80;
+  --skeleton: #334155;
+  --skeleton-soft: #1e293b;
+  --progress-track: #1e293b;
+  --progress-todo: #60a5fa;
+  --progress-doing: #fbbf24;
+  --progress-done: #4ade80;
+  --overlay: rgb(2 6 23 / 0.72);
+  --strike: #64748b;
+  color-scheme: dark;
 }
 
 html,
@@ -78,10 +146,10 @@ body {
     @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-text-muted transition-colors duration-fast hover:bg-subtle hover:text-text-strong disabled:opacity-50;
   }
   .input {
-    @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text-strong placeholder:text-text-muted transition-colors duration-fast hover:border-border-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200;
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text-strong placeholder:text-text-muted transition-colors duration-fast hover:border-border-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring-soft)];
   }
   .input-error {
-    @apply border-danger focus:border-danger focus:ring-red-200;
+    @apply border-danger focus:border-danger focus:ring-[var(--danger-ring)];
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-text-strong;

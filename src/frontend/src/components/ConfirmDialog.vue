@@ -28,10 +28,10 @@ defineEmits<{
 <template>
   <Teleport to="body">
     <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" :aria-label="title">
-      <button class="absolute inset-0 bg-slate-900/40" aria-label="Fechar" @click="$emit('cancel')" />
+      <button class="absolute inset-0 bg-[var(--overlay)]" aria-label="Fechar" @click="$emit('cancel')" />
       <div class="relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-overlay">
         <div class="flex items-start gap-4">
-          <div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full" :class="danger ? 'bg-red-50 text-danger' : 'bg-brand-soft text-brand'">
+          <div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full" :class="danger ? 'bg-danger-soft text-danger' : 'bg-brand-soft text-brand'">
             <AlertTriangle class="h-5 w-5" aria-hidden="true" />
           </div>
           <div class="min-w-0 flex-1">

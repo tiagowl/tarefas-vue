@@ -82,7 +82,7 @@ function saveEdit(subtaskId: string) {
 <template>
   <Teleport to="body">
     <div v-if="open && task" class="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" :aria-label="`Detalhes da tarefa ${task.nome}`">
-      <button class="absolute inset-0 bg-slate-900/40" aria-label="Fechar painel" @click="$emit('close')" />
+      <button class="absolute inset-0 bg-[var(--overlay)]" aria-label="Fechar painel" @click="$emit('close')" />
       <aside class="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-border bg-surface shadow-overlay">
         <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
           <div class="min-w-0">
@@ -124,12 +124,12 @@ function saveEdit(subtaskId: string) {
               <div
                 v-for="sub in task.subtasks"
                 :key="sub.id"
-                class="group flex items-start gap-3 rounded-lg border border-border bg-white px-3 py-2.5"
+                class="group flex items-start gap-3 rounded-lg border border-border bg-surface px-3 py-2.5"
               >
                 <input
                   :id="`sub-${sub.id}`"
                   type="checkbox"
-                  class="mt-1 h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand/30"
+                  class="mt-1 h-4 w-4 rounded border-border-strong bg-surface text-brand focus:ring-brand/30"
                   :checked="sub.completed"
                   @change="$emit('toggle-subtask', { taskId: task.id, subtaskId: sub.id })"
                 />
@@ -153,7 +153,7 @@ function saveEdit(subtaskId: string) {
                     v-else
                     :for="`sub-${sub.id}`"
                     class="block cursor-pointer text-sm leading-6"
-                    :class="sub.completed ? 'text-text-muted line-through decoration-slate-300' : 'text-text-strong'"
+                    :class="sub.completed ? 'text-text-muted line-through decoration-[var(--strike)]' : 'text-text-strong'"
                   >
                     {{ sub.nome }}
                   </label>
@@ -161,7 +161,7 @@ function saveEdit(subtaskId: string) {
 
                 <div class="flex shrink-0 items-center gap-1">
                   <template v-if="editingId === sub.id">
-                    <button class="btn-icon h-8 w-8 text-green-700 hover:bg-green-50 hover:text-green-700" aria-label="Salvar subtarefa" @click="saveEdit(sub.id)">
+                    <button class="btn-icon h-8 w-8 text-[var(--success-icon)] hover:bg-[var(--success-surface)] hover:text-[var(--success-icon)]" aria-label="Salvar subtarefa" @click="saveEdit(sub.id)">
                       <Check class="h-4 w-4" aria-hidden="true" />
                     </button>
                     <button class="btn-icon h-8 w-8" aria-label="Cancelar edição" @click="cancelEdit">
@@ -172,7 +172,7 @@ function saveEdit(subtaskId: string) {
                     <button class="btn-icon h-8 w-8" aria-label="Editar subtarefa" @click="startEdit(sub.id, sub.nome)">
                       <Pencil class="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <button class="btn-icon h-8 w-8 hover:bg-red-50 hover:text-danger" aria-label="Excluir subtarefa" @click="$emit('delete-subtask', { taskId: task.id, subtaskId: sub.id })">
+                    <button class="btn-icon h-8 w-8 hover:bg-danger-soft hover:text-danger" aria-label="Excluir subtarefa" @click="$emit('delete-subtask', { taskId: task.id, subtaskId: sub.id })">
                       <Trash2 class="h-4 w-4" aria-hidden="true" />
                     </button>
                   </template>
@@ -208,7 +208,7 @@ function saveEdit(subtaskId: string) {
         </div>
 
         <div class="flex flex-col-reverse gap-3 border-t border-border px-5 py-4 sm:flex-row sm:justify-between sm:px-6">
-          <button class="btn-ghost justify-center text-danger hover:bg-red-50 hover:text-danger" @click="$emit('delete-task', task)">
+          <button class="btn-ghost justify-center text-danger hover:bg-danger-soft hover:text-danger" @click="$emit('delete-task', task)">
             <Trash2 class="h-4 w-4" aria-hidden="true" />
             Excluir tarefa
           </button>

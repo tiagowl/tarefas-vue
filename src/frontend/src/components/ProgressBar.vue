@@ -18,9 +18,9 @@ const percent = computed(() => {
 })
 
 const barClass = computed(() => {
-  if (props.status === 'done') return 'bg-green-500'
-  if (props.status === 'doing') return 'bg-amber-500'
-  return 'bg-blue-500'
+  if (props.status === 'done') return 'bg-progress-done'
+  if (props.status === 'doing') return 'bg-progress-doing'
+  return 'bg-progress-todo'
 })
 </script>
 
@@ -33,7 +33,7 @@ const barClass = computed(() => {
       </span>
     </div>
     <div
-      class="h-2 w-full overflow-hidden rounded-full bg-slate-100"
+      class="h-2 w-full overflow-hidden rounded-full bg-progress-track"
       role="progressbar"
       :aria-valuenow="percent"
       aria-valuemin="0"

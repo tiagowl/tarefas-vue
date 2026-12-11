@@ -38,7 +38,17 @@ export default {
           hover: 'var(--danger-hover)',
           soft: 'var(--danger-soft)'
         },
-        success: 'var(--success)'
+        success: 'var(--success)',
+        skeleton: {
+          DEFAULT: 'var(--skeleton)',
+          soft: 'var(--skeleton-soft)'
+        },
+        progress: {
+          todo: 'var(--progress-todo)',
+          doing: 'var(--progress-doing)',
+          done: 'var(--progress-done)',
+          track: 'var(--progress-track)'
+        }
       },
       boxShadow: {
         card: '0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.04)',

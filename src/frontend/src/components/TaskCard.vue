@@ -25,11 +25,11 @@ const progress = computed(() => taskProgress(props.task))
 <template>
   <article
     class="card group flex flex-col p-4 transition-all duration-base hover:-translate-y-0.5 hover:shadow-card-hover"
-    :class="status === 'done' ? 'bg-slate-50/70' : ''"
+    :class="status === 'done' ? 'bg-subtle/80' : ''"
   >
     <div class="flex items-start justify-between gap-3">
       <button class="min-w-0 flex-1 text-left" @click="emit('open', task)" :aria-label="`Abrir detalhes da tarefa ${task.nome}`">
-        <h3 class="truncate text-base font-semibold text-text-strong" :class="status === 'done' ? 'line-through decoration-slate-300' : ''">
+        <h3 class="truncate text-base font-semibold text-text-strong" :class="status === 'done' ? 'line-through decoration-[var(--strike)]' : ''">
           {{ task.nome }}
         </h3>
       </button>
@@ -44,7 +44,7 @@ const progress = computed(() => taskProgress(props.task))
       <ProgressBar :done="progress.done" :total="progress.total" :status="status" />
     </div>
 
-    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+    <div class="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
       <div class="inline-flex items-center gap-1.5 text-xs text-text-muted">
         <Calendar class="h-3.5 w-3.5" aria-hidden="true" />
         <span class="tabular-nums">{{ formatDateBR(task.data) }}</span>
@@ -54,7 +54,7 @@ const progress = computed(() => taskProgress(props.task))
         <button class="btn-icon h-8 w-8" :aria-label="`Editar ${task.nome}`" @click="emit('edit', task)">
           <Pencil class="h-4 w-4" aria-hidden="true" />
         </button>
-        <button class="btn-icon h-8 w-8 hover:bg-red-50 hover:text-danger" :aria-label="`Excluir ${task.nome}`" @click="emit('delete', task)">
+        <button class="btn-icon h-8 w-8 hover:bg-danger-soft hover:text-danger" :aria-label="`Excluir ${task.nome}`" @click="emit('delete', task)">
           <Trash2 class="h-4 w-4" aria-hidden="true" />
         </button>
         <button class="btn-icon h-8 w-8" :aria-label="`Abrir ${task.nome}`" @click="emit('open', task)">

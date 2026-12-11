@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { CheckCircle2 } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import { ACCOUNT_EMAIL, authErrorMessage } from '@/services/authService'
 
 const auth = useAuthStore()
@@ -31,10 +32,13 @@ async function submit() {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center px-4 py-10">
+  <div class="relative flex min-h-screen items-center justify-center px-4 py-10">
+    <div class="absolute right-4 top-4">
+      <ThemeToggle />
+    </div>
     <div class="w-full max-w-md">
       <div class="mb-6 flex items-center gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-brand-contrast shadow-sm">
           <CheckCircle2 class="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -76,7 +80,7 @@ async function submit() {
           />
         </div>
 
-        <p v-if="localError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p v-if="localError" class="mt-4 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-surface)] px-3 py-2 text-sm text-[var(--danger-text)]" role="alert">
           {{ localError }}
         </p>
 

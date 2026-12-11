@@ -10,15 +10,15 @@ const props = defineProps<{
 
 const config = {
   todo: {
-    class: 'bg-status-todo-bg text-status-todo border-blue-200',
+    class: 'bg-status-todo-bg text-status-todo border-[var(--status-todo-border)]',
     icon: Circle
   },
   doing: {
-    class: 'bg-status-doing-bg text-status-doing border-amber-200',
+    class: 'bg-status-doing-bg text-status-doing border-[var(--status-doing-border)]',
     icon: Clock3
   },
   done: {
-    class: 'bg-status-done-bg text-status-done border-green-200',
+    class: 'bg-status-done-bg text-status-done border-[var(--status-done-border)]',
     icon: CheckCircle2
   }
 } as const

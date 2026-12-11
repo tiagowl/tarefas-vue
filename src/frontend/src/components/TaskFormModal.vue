@@ -104,7 +104,7 @@ function onKeydown(e: KeyboardEvent) {
 <template>
   <Teleport to="body">
     <div v-if="open" class="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" @keydown="onKeydown">
-      <button class="absolute inset-0 bg-slate-900/40" aria-label="Fechar modal" @click="$emit('close')" />
+      <button class="absolute inset-0 bg-[var(--overlay)]" aria-label="Fechar modal" @click="$emit('close')" />
       <div
         class="relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-surface shadow-overlay sm:max-w-2xl sm:rounded-2xl"
         role="dialog"
@@ -197,12 +197,12 @@ function onKeydown(e: KeyboardEvent) {
                 <li
                   v-for="(nome, index) in draftSubtasks"
                   :key="`${index}-${nome}`"
-                  class="flex items-center gap-3 rounded-lg border border-border bg-white px-3 py-2.5"
+                  class="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5"
                 >
                   <span class="min-w-0 flex-1 text-sm text-text-strong">{{ nome }}</span>
                   <button
                     type="button"
-                    class="btn-icon h-8 w-8 hover:bg-red-50 hover:text-danger"
+                    class="btn-icon h-8 w-8 hover:bg-danger-soft hover:text-danger"
                     :aria-label="`Remover subtarefa ${nome}`"
                     @click="removeDraftSubtask(index)"
                   >
